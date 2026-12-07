@@ -1,5 +1,6 @@
 package jv.supermarket.auth;
 
+import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
@@ -22,6 +23,9 @@ public class TokenService {
 
     @Value("${api.security.secret}")
     private String secret;
+
+    @Value("${api.security.access-token-ttl}")
+    private Duration accessTokenTtl;
 
     public String generateToken(User user) {
         log.debug("[generateToken] Generating JWT token for user ID: {}", user.getId());
@@ -55,6 +59,6 @@ public class TokenService {
     }
 
     private Instant generateExpirationTime() {
-        return LocalDateTime.now().plusMinutes(15).toInstant(ZoneOffset.of("-03:00"));
+        return Instant.now().plus(accessTokenTtl);
     }
 }
