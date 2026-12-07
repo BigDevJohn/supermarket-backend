@@ -13,12 +13,14 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.test.context.ActiveProfiles;
 
 import jv.supermarket.shared.customexception.BadAuthRequestException;
 import jv.supermarket.user.User;
 import jv.supermarket.user.UserService;
 
 @ExtendWith(MockitoExtension.class)
+@ActiveProfiles("test")
 class AuthServiceTests {
 
     @Mock
