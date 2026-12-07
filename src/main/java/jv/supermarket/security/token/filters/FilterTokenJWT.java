@@ -1,4 +1,4 @@
-package jv.supermarket.security.filters;
+package jv.supermarket.security.token.filters;
 
 import java.io.IOException;
 import java.util.Set;
@@ -14,9 +14,8 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jv.supermarket.auth.TokenService;
+import jv.supermarket.security.token.TokenService;
 import jv.supermarket.shared.customexception.ResourceNotFoundException;
-import jv.supermarket.user.Role;
 import jv.supermarket.user.User;
 import jv.supermarket.user.UserRepository;
 

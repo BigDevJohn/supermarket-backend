@@ -20,7 +20,7 @@ import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import jv.supermarket.security.CustomUserDetailsService;
-import jv.supermarket.security.filters.FilterTokenJWT;
+import jv.supermarket.security.token.filters.FilterTokenJWT;
 
 @Configuration
 @EnableWebSecurity

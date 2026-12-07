@@ -1,4 +1,4 @@
-package jv.supermarket.auth;
+package jv.supermarket.security.token;
 
 import java.time.Duration;
 import java.time.Instant;

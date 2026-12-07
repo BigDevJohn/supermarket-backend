@@ -14,6 +14,7 @@ import org.springframework.test.context.ActiveProfiles;
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.interfaces.DecodedJWT;
 
+import jv.supermarket.security.token.TokenService;
 import jv.supermarket.user.User;
 
 @ActiveProfiles("test")

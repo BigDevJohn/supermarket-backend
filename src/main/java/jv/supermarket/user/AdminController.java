@@ -14,7 +14,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import jakarta.validation.Valid;
 import jv.supermarket.auth.AuthResponseDTO;
-import jv.supermarket.auth.TokenService;
+import jv.supermarket.security.token.TokenService;
 import jv.supermarket.shared.ApiError;
 
 @RestController

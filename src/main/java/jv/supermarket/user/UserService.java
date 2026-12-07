@@ -11,9 +11,9 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import jakarta.transaction.Transactional;
-import jv.supermarket.auth.TokenService;
 import jv.supermarket.cart.Cart;
 import jv.supermarket.cart.CartRepository;
+import jv.supermarket.security.token.TokenService;
 import jv.supermarket.shared.customexception.BadAuthRequestException;
 import jv.supermarket.shared.customexception.ResourceNotFoundException;
 
