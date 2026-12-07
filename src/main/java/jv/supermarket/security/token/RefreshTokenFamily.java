@@ -2,7 +2,6 @@ package jv.supermarket.security.token;
 
 import java.time.Instant;
 import java.util.List;
-import java.util.Set;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
