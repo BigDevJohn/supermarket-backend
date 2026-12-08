@@ -4,6 +4,7 @@ import java.time.Instant;
 import java.util.List;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -22,8 +23,8 @@ public class RefreshTokenFamily {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
-    @JoinColumn(name ="user_id")
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name ="user_id", nullable = false)
     private User owner;
 
     @OneToMany(mappedBy = "refreshTokenFamily")
@@ -31,16 +32,20 @@ public class RefreshTokenFamily {
 
     private Instant createdAt;
     private Instant expiresAt;
-    private Instant revokeAt;
+    private Instant revokedAt;
 
     public RefreshTokenFamily(Long id, User owner, List<RefreshToken> refreshTokens, Instant createdAt,
-            Instant expiresAt, Instant revokeAt) {
+            Instant expiresAt, Instant revokedAt) {
         this.id = id;
         this.owner = owner;
         this.refreshTokens = refreshTokens;
         this.createdAt = createdAt;
         this.expiresAt = expiresAt;
-        this.revokeAt = revokeAt;
+        this.revokedAt = revokedAt;
+    }
+
+    public RefreshTokenFamily() {
+        //TODO Auto-generated constructor stub
     }
 
     public Long getId() {
@@ -83,12 +88,12 @@ public class RefreshTokenFamily {
         this.expiresAt = expiresAt;
     }
 
-    public Instant getRevokeAt() {
-        return revokeAt;
+    public Instant getRevokedAt() {
+        return revokedAt;
     }
 
-    public void setRevokeAt(Instant revokeAt) {
-        this.revokeAt = revokeAt;
+    public void setRevokedAt(Instant revokedAt) {
+        this.revokedAt = revokedAt;
     }
 
 }

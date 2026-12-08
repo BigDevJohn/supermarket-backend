@@ -21,7 +21,7 @@ public class RefreshToken {
     private Instant expiresAt;
 
     @ManyToOne
-    @JoinColumn(name = "refresh_token_family_id", referencedColumnName = "id")
+    @JoinColumn(name = "family_id", referencedColumnName = "id")
     private RefreshTokenFamily refreshTokenFamily;
 
     public RefreshToken(Long id, String tokenHash, Instant issuedAt, Instant consumedAt, Instant expiresAt) {
@@ -30,6 +30,10 @@ public class RefreshToken {
         this.issuedAt = issuedAt;
         this.consumedAt = consumedAt;
         this.expiresAt = expiresAt;
+    }
+
+    public RefreshToken() {
+        //TODO Auto-generated constructor stub
     }
 
     public Long getId() {
@@ -70,6 +74,14 @@ public class RefreshToken {
 
     public void setExpiresAt(Instant expiresAt) {
         this.expiresAt = expiresAt;
+    }
+
+    public RefreshTokenFamily getRefreshTokenFamily() {
+        return refreshTokenFamily;
+    }
+
+    public void setRefreshTokenFamily(RefreshTokenFamily refreshTokenFamily) {
+        this.refreshTokenFamily = refreshTokenFamily;
     }
 
 }

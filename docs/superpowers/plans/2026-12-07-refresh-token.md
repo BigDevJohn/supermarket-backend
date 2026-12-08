@@ -72,7 +72,7 @@ Run: `.\mvnw.cmd -Dtest=TokenServiceTests test`
 
 Expected: PASS; decoded expiration is within the configured 15-minute window.
 
-- [ ] **Step 5: Commit the access-token change**
+- [X] **Step 5: Commit the access-token change**
 
 ```powershell
 git add src/main/java/jv/supermarket/auth/TokenService.java src/main/resources/application.properties src/test/java/jv/supermarket/auth/TokenServiceTests.java
@@ -90,21 +90,21 @@ git commit -m "feat: limit access token lifetime"
 - Modify: `src/main/java/jv/supermarket/user/UserRepository.java`
 - Test: `src/test/java/jv/supermarket/auth/RefreshTokenRepositoryTests.java`
 
-- [ ] **Step 1: Write persistence tests for family and token records**
+- [] **Step 1: Write persistence tests for family and token records**
 
 Add tests that persist a family owned by a user, persist a token hash associated with it, and query the token by its unique hash. Include constraints for unique token hashes and required family/user relationships.
 
-- [ ] **Step 2: Run the focused persistence test and confirm it fails**
+- [] **Step 2: Run the focused persistence test and confirm it fails**
 
 Run: `.\mvnw.cmd -Dtest=RefreshTokenRepositoryTests test`
 
 Expected: compilation or test failure because the persistence types and repositories do not yet exist.
 
-- [ ] **Step 3: Add the JPA entities and repositories**
+- [x] **Step 3: Add the JPA entities and repositories**
 
 Represent the family with its owner, creation time, sliding inactivity expiry, and revocation time. Represent each issued token with a unique hash, family, issue time, individual expiry, and consumed time. Add a repository query that can lock a token row while it is being rotated. Add a user-row lock query to serialize session replacement during login.
 
-- [ ] **Step 4: Add the Flyway migration**
+- [x] **Step 4: Add the Flyway migration**
 
 Create MySQL-compatible tables for families and tokens, with a foreign key to `users`, a unique constraint/index for the token hash, and indexes for user/family expiry and revocation queries. Keep naming and column types consistent with the existing migrations.
 
